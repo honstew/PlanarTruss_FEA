@@ -1,0 +1,795 @@
+
+ Ansys Mechanical Enterprise                       
+
+
+ *------------------------------------------------------------------*
+ |                                                                  |
+ |   W E L C O M E   T O   T H E   A N S Y S (R)  P R O G R A M     |
+ |                                                                  |
+ *------------------------------------------------------------------*
+
+
+
+
+ ***************************************************************
+ *         ANSYS MAPDL 2023 R2          LEGAL NOTICES          *
+ ***************************************************************
+ *                                                             *
+ * Copyright 1971-2023 Ansys, Inc.  All rights reserved.       *
+ * Unauthorized use, distribution or duplication is            *
+ * prohibited.                                                 *
+ *                                                             *
+ * Ansys is a registered trademark of Ansys, Inc. or its       *
+ * subsidiaries in the United States or other countries.       *
+ * See the Ansys, Inc. online documentation or the Ansys, Inc. *
+ * documentation CD or online help for the complete Legal      *
+ * Notice.                                                     *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * THIS ANSYS SOFTWARE PRODUCT AND PROGRAM DOCUMENTATION       *
+ * INCLUDE TRADE SECRETS AND CONFIDENTIAL AND PROPRIETARY      *
+ * PRODUCTS OF ANSYS, INC., ITS SUBSIDIARIES, OR LICENSORS.    *
+ * The software products and documentation are furnished by    *
+ * Ansys, Inc. or its subsidiaries under a software license    *
+ * agreement that contains provisions concerning               *
+ * non-disclosure, copying, length and nature of use,          *
+ * compliance with exporting laws, warranties, disclaimers,    *
+ * limitations of liability, and remedies, and other           *
+ * provisions.  The software products and documentation may be *
+ * used, disclosed, transferred, or copied only in accordance  *
+ * with the terms and conditions of that software license      *
+ * agreement.                                                  *
+ *                                                             *
+ * Ansys, Inc. is a UL registered                              *
+ * ISO 9001:2015 company.                                      *
+ *                                                             *
+ ***************************************************************
+ *                                                             *
+ * This product is subject to U.S. laws governing export and   *
+ * re-export.                                                  *
+ *                                                             *
+ * For U.S. Government users, except as specifically granted   *
+ * by the Ansys, Inc. software license agreement, the use,     *
+ * duplication, or disclosure by the United States Government  *
+ * is subject to restrictions stated in the Ansys, Inc.        *
+ * software license agreement and FAR 12.212 (for non-DOD      *
+ * licenses).                                                  *
+ *                                                             *
+ ***************************************************************
+
+ 2023 R2 
+     
+ Point Releases and Patches installed:   
+     
+ ANSYS, Inc. License Manager 2023 R2 
+ Discovery 2023 R2   
+ SpaceClaim 2023 R2  
+ CFD-Post only 2023 R2   
+ CFX (includes CFD-Post) 2023 R2 
+ Chemkin 2023 R2 
+ EnSight 2023 R2 
+ FENSAP-ICE 2023 R2  
+ Fluent (includes CFD-Post) 2023 R2  
+ Polyflow (includes CFD-Post) 2023 R2
+ Forte (includes EnSight) 2023 R2
+ TurboGrid 2023 R2   
+ ICEM CFD 2023 R2
+ optiSLang 2023 R2   
+ Mechanical Products 2023 R2 
+ Icepak (includes CFD-Post) 2023 R2  
+ Remote Solve Manager Standalone Services 2023 R2
+ Ansys Sound - SAS 2023 R2   
+ Viewer 2023 R2  
+ ACIS Geometry Interface 2023 R2 
+ AutoCAD Geometry Interface 2023 R2  
+ Catia, Version 4 Geometry Interface 2023 R2 
+ Catia, Version 5 Geometry Interface 2023 R2 
+ Catia, Version 6 Geometry Interface 2023 R2 
+ Creo Elements/Direct Modeling Geometry Interface 2023 R2
+ Creo Parametric Geometry Interface 2023 R2  
+ Inventor Geometry Interface 2023 R2 
+ JTOpen Geometry Interface 2023 R2   
+ NX Geometry Interface 2023 R2   
+ Parasolid Geometry Interface  2023 R2   
+ Solid Edge Geometry Interface 2023 R2   
+ SOLIDWORKS Geometry Interface 2023 R2   
+
+
+          *****  MAPDL COMMAND LINE ARGUMENTS  *****
+  INITIAL JOBNAME              = case3_18bar                                                                                                                                                                                                                                             
+  BATCH MODE REQUESTED (-b)    = LIST
+  INPUT FILE COPY MODE (-c)    = COPY
+  SHARED MEMORY PARALLEL REQUESTED
+    SINGLE PROCESS WITH SINGLE THREAD REQUESTED
+    TOTAL OF     1 CORES REQUESTED
+  INPUT FILE NAME              = D:\coding\FEA\PlanarTruss_FEA\results\case3_18bar_ansys.mac
+  OUTPUT FILE NAME             = D:\coding\FEA\PlanarTruss_FEA\results\case3_18bar.out
+
+ RELEASE= 2023 R2              BUILD= 23.2      UP20230531   VERSION=WINDOWS x64 
+ CURRENT JOBNAME=case3_18bar  02:24:39  DEC 21, 2026 CP=      0.047
+
+     1  ! Auto-generated ANSYS Mechanical APDL script (case3_18bar) 
+     2  ! Units: SI (m, N, Pa, m^2) 
+     3  FINISH  
+     4  /CLEAR, NOSTART 
+     5  /PREP7  
+     6      
+     7  ET, 1, LINK180  
+     8  KEYOPT, 1, 2, 1 
+     9      
+    10  MP, EX,   1, 206000000000   
+    11  MP, PRXY, 1, 0.3
+    12      
+    13  SECTYPE, 1, LINK
+    14  SECDATA, 0.01   
+    15      
+    16  N, 1, 31.75, 6.35, 0.0  
+    17  N, 2, 25.4, 6.35, 0.0   
+    18  N, 3, 25.4, 0, 0.0  
+    19  N, 4, 19.05, 6.35, 0.0  
+    20  N, 5, 19.05, 0, 0.0 
+    21  N, 6, 12.7, 6.35, 0.0   
+    22  N, 7, 12.7, 0, 0.0  
+    23  N, 8, 6.35, 6.35, 0.0   
+    24  N, 9, 6.35, 0, 0.0  
+    25  N, 10, 0, 6.35, 0.0 
+    26  N, 11, 0, 0, 0.0
+    27      
+    28  TYPE, 1 
+    29  MAT, 1  
+    30  SECNUM, 1   
+    31  EN, 1, 2, 1 
+    32  MAT, 1  
+    33  SECNUM, 1   
+    34  EN, 2, 4, 2 
+    35  MAT, 1  
+    36  SECNUM, 1   
+    37  EN, 3, 6, 4 
+    38  MAT, 1  
+    39  SECNUM, 1   
+    40  EN, 4, 8, 6 
+    41  MAT, 1  
+    42  SECNUM, 1   
+    43  EN, 5, 10, 8
+    44  MAT, 1  
+    45  SECNUM, 1   
+    46  EN, 6, 3, 1 
+    47  MAT, 1  
+    48  SECNUM, 1   
+    49  EN, 7, 5, 3 
+    50  MAT, 1  
+    51  SECNUM, 1   
+    52  EN, 8, 7, 5 
+    53  MAT, 1  
+    54  SECNUM, 1   
+    55  EN, 9, 9, 7 
+    56  MAT, 1  
+    57  SECNUM, 1   
+    58  EN, 10, 11, 9   
+    59  MAT, 1  
+    60  SECNUM, 1   
+    61  EN, 11, 3, 2
+    62  MAT, 1  
+    63  SECNUM, 1   
+    64  EN, 12, 5, 4
+    65  MAT, 1  
+    66  SECNUM, 1   
+    67  EN, 13, 7, 6
+    68  MAT, 1  
+    69  SECNUM, 1   
+    70  EN, 14, 9, 8
+    71  MAT, 1  
+    72  SECNUM, 1   
+    73  EN, 15, 4, 3
+    74  MAT, 1  
+    75  SECNUM, 1   
+    76  EN, 16, 6, 5
+    77  MAT, 1  
+    78  SECNUM, 1   
+    79  EN, 17, 8, 7
+    80  MAT, 1  
+    81  SECNUM, 1   
+    82  EN, 18, 10, 9   
+    83      
+    84  FINISH  
+    85  /SOLU   
+    86  ANTYPE, STATIC  
+    87  NLGEOM, OFF 
+    88  D, ALL, UZ, 0.0 
+    89  D, 10, UX, 0
+    90  D, 10, UY, 0
+    91  D, 11, UX, 0
+    92  D, 11, UY, 0
+    93  F, 1, FY, -88970
+    94  F, 2, FY, -88970
+    95  F, 4, FY, -88970
+    96  F, 6, FY, -88970
+    97  F, 8, FY, -88970
+    98  ALLSEL, ALL 
+    99  SOLVE   
+   100  FINISH  
+   101      
+   102  /POST1  
+   103  SET, LAST   
+   104  ETABLE, S_AX, LS, 1 
+   105  ETABLE, F_AX, SMISC, 1  
+   106      
+   107  *DIM, NID_ARR, ARRAY, 11
+   108  NID_ARR(1) = 1  
+   109  NID_ARR(2) = 2  
+   110  NID_ARR(3) = 3  
+   111  NID_ARR(4) = 4  
+   112  NID_ARR(5) = 5  
+   113  NID_ARR(6) = 6  
+   114  NID_ARR(7) = 7  
+   115  NID_ARR(8) = 8  
+   116  NID_ARR(9) = 9  
+   117  NID_ARR(10) = 10
+   118  NID_ARR(11) = 11
+   119  *DIM, EID_ARR, ARRAY, 18
+   120  EID_ARR(1) = 1  
+   121  EID_ARR(2) = 2  
+   122  EID_ARR(3) = 3  
+   123  EID_ARR(4) = 4  
+   124  EID_ARR(5) = 5  
+   125  EID_ARR(6) = 6  
+   126  EID_ARR(7) = 7  
+   127  EID_ARR(8) = 8  
+   128  EID_ARR(9) = 9  
+   129  EID_ARR(10) = 10
+   130  EID_ARR(11) = 11
+   131  EID_ARR(12) = 12
+   132  EID_ARR(13) = 13
+   133  EID_ARR(14) = 14
+   134  EID_ARR(15) = 15
+   135  EID_ARR(16) = 16
+   136  EID_ARR(17) = 17
+   137  EID_ARR(18) = 18
+   138      
+   139  *CFOPEN, case3_18bar_ansys_disp, csv
+   140  *VWRITE 
+   141  ('NodeID,UX_m,UY_m')
+   142  *DO, idx, 1, 11 
+   143    cur_n = NID_ARR(idx)  
+   144    *GET, v_ux, NODE, cur_n, U, X 
+   145    *GET, v_uy, NODE, cur_n, U, Y 
+   146  *VWRITE, cur_n, v_ux, v_uy  
+   147  (F8.0,',',E22.14,',',E22.14)
+   148  *ENDDO  
+   149  *CFCLOS 
+   150      
+   151  *CFOPEN, case3_18bar_ansys_stress, csv  
+   152  *VWRITE 
+   153  ('ElemID,StressPa,ForceN')  
+   154  *DO, idx, 1, 18 
+   155    cur_e = EID_ARR(idx)  
+   156    *GET, v_sx, ELEM, cur_e, ETAB, S_AX   
+   157    *GET, v_fx, ELEM, cur_e, ETAB, F_AX   
+   158  *VWRITE, cur_e, v_sx, v_fx  
+   159  (F8.0,',',E22.14,',',E22.14)
+   160  *ENDDO  
+   161  *CFCLOS 
+   162      
+   163  /DSCALE, 1, AUTO
+   164  PLNSOL, U, SUM, 2, 1.0  
+
+ RUN SETUP PROCEDURE FROM FILE= C:\Program Files\ANSYS Inc\v232\ANSYS\apdl\start.ans
+
+ /INPUT FILE= C:\Program Files\ANSYS Inc\v232\ANSYS\apdl\start.ans  LINE=       0
+
+ CLEAR MAPDL DATABASE AND RESTART
+
+ Ansys Mechanical Enterprise                       
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2023 R2          23.2     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   02:24:39  DEC 21, 2026 CP=      0.062
+
+                                                                               
+
+
+
+          ***** MAPDL ANALYSIS DEFINITION (PREP7) *****
+
+ ELEMENT TYPE          1 IS LINK180      3-D SPAR                    
+  KEYOPT( 1- 6)=        0      0      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ  
+  THREE-DIMENSIONAL MODEL
+
+ ELEMENT TYPE       1 IS LINK180      3-D SPAR                    
+  KEYOPT( 1- 6)=        0      1      0        0      0      0
+  KEYOPT( 7-12)=        0      0      0        0      0      0
+  KEYOPT(13-18)=        0      0      0        0      0      0
+
+ CURRENT NODAL DOF SET IS  UX    UY    UZ  
+  THREE-DIMENSIONAL MODEL
+
+ MATERIAL          1     EX   =  0.2060000E+12  
+
+ MATERIAL          1     PRXY =  0.3000000      
+                                   
+   INPUT SECTION ID NUMBER               1
+   INPUT SECTION TYPE                    LINK
+   INPUT LINK SECTION NAME                    
+    Area                          = 1.00000E-02
+
+ NODE          1  KCS=      0  X,Y,Z=  31.750       6.3500       0.0000     
+
+ NODE          2  KCS=      0  X,Y,Z=  25.400       6.3500       0.0000     
+
+ NODE          3  KCS=      0  X,Y,Z=  25.400       0.0000       0.0000     
+
+ NODE          4  KCS=      0  X,Y,Z=  19.050       6.3500       0.0000     
+
+ NODE          5  KCS=      0  X,Y,Z=  19.050       0.0000       0.0000     
+
+ NODE          6  KCS=      0  X,Y,Z=  12.700       6.3500       0.0000     
+
+ NODE          7  KCS=      0  X,Y,Z=  12.700       0.0000       0.0000     
+
+ NODE          8  KCS=      0  X,Y,Z=  6.3500       6.3500       0.0000     
+
+ NODE          9  KCS=      0  X,Y,Z=  6.3500       0.0000       0.0000     
+
+ NODE         10  KCS=      0  X,Y,Z=  0.0000       6.3500       0.0000     
+
+ NODE         11  KCS=      0  X,Y,Z=  0.0000       0.0000       0.0000     
+
+ ELEMENT TYPE SET TO         1
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT      1       2      1
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT      2       4      2
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT      3       6      4
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT      4       8      6
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT      5      10      8
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT      6       3      1
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT      7       5      3
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT      8       7      5
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT      9       9      7
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT     10      11      9
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT     11       3      2
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT     12       5      4
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT     13       7      6
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT     14       9      8
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT     15       4      3
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT     16       6      5
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT     17       8      7
+
+ MATERIAL NUMBER SET TO         1
+
+ SECTION ID NUMBER=        1
+
+ ELEMENT     18      10      9
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.062
+
+
+
+ *****  MAPDL SOLUTION ROUTINE  *****
+
+
+ PERFORM A STATIC ANALYSIS
+  THIS WILL BE A NEW ANALYSIS
+
+ SMALL DEFORMATION ANALYSIS
+
+ SPECIFIED CONSTRAINT UZ   FOR SELECTED NODES            1 TO          11 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           10 TO          10 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES           10 TO          10 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UX   FOR SELECTED NODES           11 TO          11 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED CONSTRAINT UY   FOR SELECTED NODES           11 TO          11 BY           1
+ REAL=  0.00000000       IMAG=  0.00000000    
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES         1 TO        1 BY        1
+  REAL= -88970.0000       IMAG=  0.00000000    
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES         2 TO        2 BY        1
+  REAL= -88970.0000       IMAG=  0.00000000    
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES         4 TO        4 BY        1
+  REAL= -88970.0000       IMAG=  0.00000000    
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES         6 TO        6 BY        1
+  REAL= -88970.0000       IMAG=  0.00000000    
+
+ SPECIFIED NODAL LOAD FY   FOR SELECTED NODES         8 TO        8 BY        1
+  REAL= -88970.0000       IMAG=  0.00000000    
+
+ SELECT ALL ENTITIES OF TYPE= ALL  AND BELOW
+
+ *****  MAPDL SOLVE    COMMAND  *****
+
+ *** NOTE ***                            CP =       0.062   TIME= 02:24:39
+ There is no title defined for this analysis.                            
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2023 R2          23.2     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   02:24:39  DEC 21, 2026 CP=      0.062
+
+                                                                               
+
+
+
+                       S O L U T I O N   O P T I O N S
+
+   PROBLEM DIMENSIONALITY. . . . . . . . . . . . .3-D                  
+   DEGREES OF FREEDOM. . . . . . UX   UY   UZ  
+   ANALYSIS TYPE . . . . . . . . . . . . . . . . .STATIC (STEADY-STATE)
+   GLOBALLY ASSEMBLED MATRIX . . . . . . . . . . .SYMMETRIC  
+
+ *** NOTE ***                            CP =       0.062   TIME= 02:24:39
+ Present time 0 is less than or equal to the previous time.  Time will   
+ default to 1.                                                           
+
+ *** NOTE ***                            CP =       0.062   TIME= 02:24:39
+ The conditions for direct assembly have been met.  No .emat or .erot    
+ files will be produced.                                                 
+
+                      L O A D   S T E P   O P T I O N S
+
+   LOAD STEP NUMBER. . . . . . . . . . . . . . . .     1
+   TIME AT END OF THE LOAD STEP. . . . . . . . . .  1.0000    
+   NUMBER OF SUBSTEPS. . . . . . . . . . . . . . .     1
+   STEP CHANGE BOUNDARY CONDITIONS . . . . . . . .    NO
+   PRINT OUTPUT CONTROLS . . . . . . . . . . . . .NO PRINTOUT
+   DATABASE OUTPUT CONTROLS. . . . . . . . . . . .ALL DATA WRITTEN
+                                                  FOR THE LAST SUBSTEP
+
+
+ SOLUTION MONITORING INFO IS WRITTEN TO FILE= case3_18bar.mntr                                                                                                                                                                                                                                                    
+
+
+ Range of element maximum matrix coefficients in global coordinates
+ Maximum = 324409449 at element 2.                                       
+ Minimum = 114696061 at element 16.                                      
+
+   *** ELEMENT MATRIX FORMULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        18  LINK180       0.000   0.000000
+ Time at end of element matrix formulation CP = 6.25E-02.                
+
+ SPARSE MATRIX DIRECT SOLVER.
+  Number of equations =          18,    Maximum wavefront =      9
+  Memory allocated for solver              =     0.067 MB
+  Memory required for in-core solution     =     0.064 MB
+  Memory required for out-of-core solution =     0.057 MB
+
+ *** NOTE ***                            CP =       0.062   TIME= 02:24:39
+ The Sparse Matrix Solver is currently running in the in-core memory     
+ mode.  This memory mode uses the most amount of memory in order to      
+ avoid using the hard drive as much as possible, which most often        
+ results in the fastest solution time.  This mode is recommended if      
+ enough physical memory is present to accommodate all of the solver      
+ data.                                                                   
+ Sparse solver maximum pivot= 763514958 at node 9 UX.                    
+ Sparse solver minimum pivot= 11002420 at node 5 UY.                     
+ Sparse solver minimum pivot in absolute value= 11002420 at node 5 UY.   
+
+   *** ELEMENT RESULT CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        18  LINK180       0.000   0.000000
+
+   *** NODAL LOAD CALCULATION TIMES
+     TYPE    NUMBER   ENAME      TOTAL CP  AVE CP
+
+        1        18  LINK180       0.000   0.000000
+ *** LOAD STEP     1   SUBSTEP     1  COMPLETED.    CUM ITER =      1
+ *** TIME =   1.00000         TIME INC =   1.00000      NEW TRIANG MATRIX
+
+
+ *** MAPDL BINARY FILE STATISTICS
+  BUFFER SIZE USED= 16384
+        0.062 MB WRITTEN ON ASSEMBLED MATRIX FILE: case3_18bar.full
+        0.312 MB WRITTEN ON RESULTS FILE: case3_18bar.rst
+
+ FINISH SOLUTION PROCESSING
+
+
+ ***** ROUTINE COMPLETED *****  CP =         0.078
+
+
+
+ *** MAPDL - ENGINEERING ANALYSIS SYSTEM  RELEASE 2023 R2          23.2     ***
+ Ansys Mechanical Enterprise                       
+ 20120530  VERSION=WINDOWS x64   02:24:39  DEC 21, 2026 CP=      0.078
+
+                                                                               
+
+
+
+          ***** MAPDL RESULTS INTERPRETATION (POST1) *****
+
+ *** NOTE ***                            CP =       0.078   TIME= 02:24:39
+ Reading results into the database (SET command) will update the current 
+ displacement and force boundary conditions in the database with the     
+ values from the results file for that load set.  Note that any          
+ subsequent solutions will use these values unless action is taken to    
+ either SAVE the current values or not overwrite them (/EXIT,NOSAVE).    
+
+
+ USE LAST SUBSTEP ON RESULT FILE  FOR LOAD CASE 0 
+
+ SET COMMAND GOT LOAD STEP=     1  SUBSTEP=     1  CUMULATIVE ITERATION=     1
+   TIME/FREQUENCY=  1.0000    
+ TITLE=                                                                         
+
+ STORE S_AX     FROM ITEM=LS   COMP=   1  FOR ALL SELECTED ELEMENTS
+
+ STORE F_AX     FROM ITEM=SMIS COMP=   1  FOR ALL SELECTED ELEMENTS
+
+ SET PARAMETER DIMENSIONS ON  NID_ARR TYPE=ARRA  DIMENSIONS=    11     1     1
+
+ PARAMETER NID_ARR(1) =     1.000000000    
+
+ PARAMETER NID_ARR(2) =     2.000000000    
+
+ PARAMETER NID_ARR(3) =     3.000000000    
+
+ PARAMETER NID_ARR(4) =     4.000000000    
+
+ PARAMETER NID_ARR(5) =     5.000000000    
+
+ PARAMETER NID_ARR(6) =     6.000000000    
+
+ PARAMETER NID_ARR(7) =     7.000000000    
+
+ PARAMETER NID_ARR(8) =     8.000000000    
+
+ PARAMETER NID_ARR(9) =     9.000000000    
+
+ PARAMETER NID_ARR(10) =     10.00000000    
+
+ PARAMETER NID_ARR(11) =     11.00000000    
+
+ SET PARAMETER DIMENSIONS ON  EID_ARR TYPE=ARRA  DIMENSIONS=    18     1     1
+
+ PARAMETER EID_ARR(1) =     1.000000000    
+
+ PARAMETER EID_ARR(2) =     2.000000000    
+
+ PARAMETER EID_ARR(3) =     3.000000000    
+
+ PARAMETER EID_ARR(4) =     4.000000000    
+
+ PARAMETER EID_ARR(5) =     5.000000000    
+
+ PARAMETER EID_ARR(6) =     6.000000000    
+
+ PARAMETER EID_ARR(7) =     7.000000000    
+
+ PARAMETER EID_ARR(8) =     8.000000000    
+
+ PARAMETER EID_ARR(9) =     9.000000000    
+
+ PARAMETER EID_ARR(10) =     10.00000000    
+
+ PARAMETER EID_ARR(11) =     11.00000000    
+
+ PARAMETER EID_ARR(12) =     12.00000000    
+
+ PARAMETER EID_ARR(13) =     13.00000000    
+
+ PARAMETER EID_ARR(14) =     14.00000000    
+
+ PARAMETER EID_ARR(15) =     15.00000000    
+
+ PARAMETER EID_ARR(16) =     16.00000000    
+
+ PARAMETER EID_ARR(17) =     17.00000000    
+
+ PARAMETER EID_ARR(18) =     18.00000000    
+
+ OPENED FILE= case3_18bar_ansys_disp.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= IDX FROM  1.0000     TO  11.000     BY  1.0000    
+
+ PARAMETER CUR_N =     1.000000000    
+
+ *GET  V_UX      FROM  NODE      1  ITEM=U    X     VALUE= 0.575929587E-02
+
+ *GET  V_UY      FROM  NODE      1  ITEM=U    Y     VALUE=-0.711482588E-01
+
+ *ENDDO  INDEX= IDX                             
+
+  COMMAND FILE CLOSED 
+
+
+ OPENED FILE= case3_18bar_ansys_stress.csv FOR COMMAND FILE DATA 
+
+
+ *DO LOOP ON PARAMETER= IDX FROM  1.0000     TO  18.000     BY  1.0000    
+
+ PARAMETER CUR_E =     1.000000000    
+
+ *GET  V_SX      FROM  ELEM         1  ITEM=ETAB S_AX      VALUE=  8897000.00    
+
+ *GET  V_FX      FROM  ELEM         1  ITEM=ETAB F_AX      VALUE=  88970.0000    
+
+ *ENDDO  INDEX= IDX                             
+
+  COMMAND FILE CLOSED 
+
+
+ DISTORTION SCALE FOR WINDOW 1 AUTOMATICALLY CALCULATED
+
+ *** NOTE *** Display device has not yet been specified with the /SHOW command.  Display commands ignored. 
+
+ ***** END OF INPUT ENCOUNTERED *****
+
+
+ NUMBER OF WARNING MESSAGES ENCOUNTERED=          0
+ NUMBER OF ERROR   MESSAGES ENCOUNTERED=          0
+
+
+
+ ***** PROBLEM TERMINATED BY INDICATED ERROR(S) OR BY END OF INPUT DATA *****
+
++--------------------- M A P D L   S T A T I S T I C S ------------------------+
+
+Release: 2023 R2            Build: 23.2       Update: UP20230531   Platform: WINDOWS x64 
+Date Run: 12/21/2026   Time: 02:24     Process ID: 18480
+Operating System: Windows 11  (Build: 26300)
+
+Processor Model: AMD Ryzen 9 9950X 16-Core Processor
+
+Compiler: Intel(R) Fortran Compiler Version 19.0.5  (Build: 20190815)
+          Intel(R) C/C++ Compiler Version 19.0.5  (Build: 20190815)
+          Intel(R) Math Kernel Library Version 2020.0.0 Product Build 20191125
+          BLAS Library supplied by AMD BLIS
+
+Number of machines requested            :    1
+Total number of cores available         :   32
+Number of physical cores available      :   16
+Number of processes requested           :    1
+Number of threads per process requested :    1
+Total number of cores requested         :    1 (Shared Memory Parallel)                    
+
+GPU Acceleration: Not Requested
+
+Job Name: case3_18bar
+Input File: case3_18bar_ansys.mac
+Working Directory: D:\coding\FEA\PlanarTruss_FEA\results
+
+Total CPU time for main thread                    :        0.1 seconds
+Total CPU time summed for all threads             :        0.1 seconds
+
+Elapsed time spent obtaining a license            :        1.1 seconds
+Elapsed time spent pre-processing model (/PREP7)  :        0.0 seconds
+Elapsed time spent solution - preprocessing       :        0.0 seconds
+Elapsed time spent computing solution             :        0.0 seconds
+Elapsed time spent solution - postprocessing      :        0.0 seconds
+Elapsed time spent post-processing model (/POST1) :        0.0 seconds
+ 
+Equation solver used                              :            Sparse (symmetric)
+Equation solver computational rate                :        0.0 Gflops
+
+Sum of disk space used on all processes            :        0.3 MB
+
+Sum of memory used on all processes               :       38.0 MB
+Sum of memory allocated on all processes          :     2112.0 MB
+Physical memory available                         :         31 GB
+Total amount of I/O written to disk               :        0.0 GB
+Total amount of I/O read from disk                :        0.0 GB
+
++------------------ E N D   M A P D L   S T A T I S T I C S -------------------+
+
+
+ *-----------------------------------------------------------------------------*
+ |                                                                             |
+ |                               RUN COMPLETED                                 |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Ansys MAPDL 2023 R2         Build 23.2         UP20230531    WINDOWS x64   |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |  Database Requested(-db)  1024 MB     Scratch Memory Requested      1024 MB |
+ |  Maximum Database Used       1 MB     Maximum Scratch Memory Used     37 MB |
+ |                                                                             |
+ |-----------------------------------------------------------------------------|
+ |                                                                             |
+ |        CP Time      (sec) =          0.078       Time  =  02:24:39          |
+ |        Elapsed Time (sec) =          2.000       Date  =  12/21/2026        |
+ |                                                                             |
+ *-----------------------------------------------------------------------------*

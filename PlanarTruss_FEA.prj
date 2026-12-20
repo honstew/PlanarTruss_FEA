@@ -1,5 +1,5 @@
 <deployment-project plugin="plugin.apptool" plugin-version="1.0">
-  <configuration build-checksum="1396034956" file="D:\coding\FEA\PlanarTruss_FEA\PlanarTruss_FEA.prj" location="D:\coding\FEA\PlanarTruss_FEA" name="PlanarTruss_FEA" target="target.mlapps" target-name="打包为 App">
+  <configuration build-checksum="3484919894" file="D:\coding\FEA\PlanarTruss_FEA\PlanarTruss_FEA.prj" location="D:\coding\FEA\PlanarTruss_FEA" name="PlanarTruss_FEA" target="target.mlapps" target-name="打包为 App">
     <param.appname>PlanarTruss_FEA</param.appname>
     <param.authnamewatermark>FEA Course Project</param.authnamewatermark>
     <param.email />
