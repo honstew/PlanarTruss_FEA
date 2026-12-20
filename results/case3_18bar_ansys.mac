@@ -1,0 +1,164 @@
+! Auto-generated ANSYS Mechanical APDL script (case3_18bar)
+! Units: SI (m, N, Pa, m^2)
+FINISH
+/CLEAR, NOSTART
+/PREP7
+
+ET, 1, LINK180
+KEYOPT, 1, 2, 1
+
+MP, EX,   1, 206000000000
+MP, PRXY, 1, 0.3
+
+SECTYPE, 1, LINK
+SECDATA, 0.01
+
+N, 1, 31.75, 6.35, 0.0
+N, 2, 25.4, 6.35, 0.0
+N, 3, 25.4, 0, 0.0
+N, 4, 19.05, 6.35, 0.0
+N, 5, 19.05, 0, 0.0
+N, 6, 12.7, 6.35, 0.0
+N, 7, 12.7, 0, 0.0
+N, 8, 6.35, 6.35, 0.0
+N, 9, 6.35, 0, 0.0
+N, 10, 0, 6.35, 0.0
+N, 11, 0, 0, 0.0
+
+TYPE, 1
+MAT, 1
+SECNUM, 1
+EN, 1, 2, 1
+MAT, 1
+SECNUM, 1
+EN, 2, 4, 2
+MAT, 1
+SECNUM, 1
+EN, 3, 6, 4
+MAT, 1
+SECNUM, 1
+EN, 4, 8, 6
+MAT, 1
+SECNUM, 1
+EN, 5, 10, 8
+MAT, 1
+SECNUM, 1
+EN, 6, 3, 1
+MAT, 1
+SECNUM, 1
+EN, 7, 5, 3
+MAT, 1
+SECNUM, 1
+EN, 8, 7, 5
+MAT, 1
+SECNUM, 1
+EN, 9, 9, 7
+MAT, 1
+SECNUM, 1
+EN, 10, 11, 9
+MAT, 1
+SECNUM, 1
+EN, 11, 3, 2
+MAT, 1
+SECNUM, 1
+EN, 12, 5, 4
+MAT, 1
+SECNUM, 1
+EN, 13, 7, 6
+MAT, 1
+SECNUM, 1
+EN, 14, 9, 8
+MAT, 1
+SECNUM, 1
+EN, 15, 4, 3
+MAT, 1
+SECNUM, 1
+EN, 16, 6, 5
+MAT, 1
+SECNUM, 1
+EN, 17, 8, 7
+MAT, 1
+SECNUM, 1
+EN, 18, 10, 9
+
+FINISH
+/SOLU
+ANTYPE, STATIC
+NLGEOM, OFF
+D, ALL, UZ, 0.0
+D, 10, UX, 0
+D, 10, UY, 0
+D, 11, UX, 0
+D, 11, UY, 0
+F, 1, FY, -88970
+F, 2, FY, -88970
+F, 4, FY, -88970
+F, 6, FY, -88970
+F, 8, FY, -88970
+ALLSEL, ALL
+SOLVE
+FINISH
+
+/POST1
+SET, LAST
+ETABLE, S_AX, LS, 1
+ETABLE, F_AX, SMISC, 1
+
+*DIM, NID_ARR, ARRAY, 11
+NID_ARR(1) = 1
+NID_ARR(2) = 2
+NID_ARR(3) = 3
+NID_ARR(4) = 4
+NID_ARR(5) = 5
+NID_ARR(6) = 6
+NID_ARR(7) = 7
+NID_ARR(8) = 8
+NID_ARR(9) = 9
+NID_ARR(10) = 10
+NID_ARR(11) = 11
+*DIM, EID_ARR, ARRAY, 18
+EID_ARR(1) = 1
+EID_ARR(2) = 2
+EID_ARR(3) = 3
+EID_ARR(4) = 4
+EID_ARR(5) = 5
+EID_ARR(6) = 6
+EID_ARR(7) = 7
+EID_ARR(8) = 8
+EID_ARR(9) = 9
+EID_ARR(10) = 10
+EID_ARR(11) = 11
+EID_ARR(12) = 12
+EID_ARR(13) = 13
+EID_ARR(14) = 14
+EID_ARR(15) = 15
+EID_ARR(16) = 16
+EID_ARR(17) = 17
+EID_ARR(18) = 18
+
+*CFOPEN, case3_18bar_ansys_disp, csv
+*VWRITE
+('NodeID,UX_m,UY_m')
+*DO, idx, 1, 11
+  cur_n = NID_ARR(idx)
+  *GET, v_ux, NODE, cur_n, U, X
+  *GET, v_uy, NODE, cur_n, U, Y
+*VWRITE, cur_n, v_ux, v_uy
+(F8.0,',',E22.14,',',E22.14)
+*ENDDO
+*CFCLOS
+
+*CFOPEN, case3_18bar_ansys_stress, csv
+*VWRITE
+('ElemID,StressPa,ForceN')
+*DO, idx, 1, 18
+  cur_e = EID_ARR(idx)
+  *GET, v_sx, ELEM, cur_e, ETAB, S_AX
+  *GET, v_fx, ELEM, cur_e, ETAB, F_AX
+*VWRITE, cur_e, v_sx, v_fx
+(F8.0,',',E22.14,',',E22.14)
+*ENDDO
+*CFCLOS
+
+/DSCALE, 1, AUTO
+PLNSOL, U, SUM, 2, 1.0

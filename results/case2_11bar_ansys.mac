@@ -1,0 +1,125 @@
+! Auto-generated ANSYS Mechanical APDL script (case2_11bar)
+! Units: SI (m, N, Pa, m^2)
+FINISH
+/CLEAR, NOSTART
+/PREP7
+
+ET, 1, LINK180
+KEYOPT, 1, 2, 1
+
+MP, EX,   1, 206000000000
+MP, PRXY, 1, 0.3
+
+SECTYPE, 1, LINK
+SECDATA, 0.002
+
+N, 1, 0, 0, 0.0
+N, 2, 4, 0, 0.0
+N, 3, 8, 0, 0.0
+N, 4, 12, 0, 0.0
+N, 5, 3, 1.73205080756888, 0.0
+N, 6, 6, 3.46410161513775, 0.0
+N, 7, 9, 1.73205080756888, 0.0
+
+TYPE, 1
+MAT, 1
+SECNUM, 1
+EN, 1, 1, 2
+MAT, 1
+SECNUM, 1
+EN, 2, 1, 5
+MAT, 1
+SECNUM, 1
+EN, 3, 2, 5
+MAT, 1
+SECNUM, 1
+EN, 4, 5, 6
+MAT, 1
+SECNUM, 1
+EN, 5, 2, 6
+MAT, 1
+SECNUM, 1
+EN, 6, 2, 3
+MAT, 1
+SECNUM, 1
+EN, 7, 3, 6
+MAT, 1
+SECNUM, 1
+EN, 8, 6, 7
+MAT, 1
+SECNUM, 1
+EN, 9, 3, 7
+MAT, 1
+SECNUM, 1
+EN, 10, 7, 4
+MAT, 1
+SECNUM, 1
+EN, 11, 3, 4
+
+FINISH
+/SOLU
+ANTYPE, STATIC
+NLGEOM, OFF
+D, ALL, UZ, 0.0
+D, 1, UX, 0
+D, 1, UY, 0
+D, 4, UY, 0
+F, 5, FY, -40000
+F, 6, FY, -80000
+F, 7, FY, -60000
+ALLSEL, ALL
+SOLVE
+FINISH
+
+/POST1
+SET, LAST
+ETABLE, S_AX, LS, 1
+ETABLE, F_AX, SMISC, 1
+
+*DIM, NID_ARR, ARRAY, 7
+NID_ARR(1) = 1
+NID_ARR(2) = 2
+NID_ARR(3) = 3
+NID_ARR(4) = 4
+NID_ARR(5) = 5
+NID_ARR(6) = 6
+NID_ARR(7) = 7
+*DIM, EID_ARR, ARRAY, 11
+EID_ARR(1) = 1
+EID_ARR(2) = 2
+EID_ARR(3) = 3
+EID_ARR(4) = 4
+EID_ARR(5) = 5
+EID_ARR(6) = 6
+EID_ARR(7) = 7
+EID_ARR(8) = 8
+EID_ARR(9) = 9
+EID_ARR(10) = 10
+EID_ARR(11) = 11
+
+*CFOPEN, case2_11bar_ansys_disp, csv
+*VWRITE
+('NodeID,UX_m,UY_m')
+*DO, idx, 1, 7
+  cur_n = NID_ARR(idx)
+  *GET, v_ux, NODE, cur_n, U, X
+  *GET, v_uy, NODE, cur_n, U, Y
+*VWRITE, cur_n, v_ux, v_uy
+(F8.0,',',E22.14,',',E22.14)
+*ENDDO
+*CFCLOS
+
+*CFOPEN, case2_11bar_ansys_stress, csv
+*VWRITE
+('ElemID,StressPa,ForceN')
+*DO, idx, 1, 11
+  cur_e = EID_ARR(idx)
+  *GET, v_sx, ELEM, cur_e, ETAB, S_AX
+  *GET, v_fx, ELEM, cur_e, ETAB, F_AX
+*VWRITE, cur_e, v_sx, v_fx
+(F8.0,',',E22.14,',',E22.14)
+*ENDDO
+*CFCLOS
+
+/DSCALE, 1, AUTO
+PLNSOL, U, SUM, 2, 1.0

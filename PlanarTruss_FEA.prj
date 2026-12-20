@@ -1,0 +1,107 @@
+<deployment-project plugin="plugin.apptool" plugin-version="1.0">
+  <configuration build-checksum="1396034956" file="D:\coding\FEA\PlanarTruss_FEA\PlanarTruss_FEA.prj" location="D:\coding\FEA\PlanarTruss_FEA" name="PlanarTruss_FEA" target="target.mlapps" target-name="打包为 App">
+    <param.appname>PlanarTruss_FEA</param.appname>
+    <param.authnamewatermark>FEA Course Project</param.authnamewatermark>
+    <param.email />
+    <param.company />
+    <param.icon />
+    <param.icons />
+    <param.summary>平面桁架静力有限元分析桌面应用 vb（含交互式手动绘图、约束/载荷可视化，支持公制/英制）</param.summary>
+    <param.description>通用平面桁架线弹性静力有限元分析 MATLAB App，内置 10 杆、11 杆芬克式屋架与 18 杆悬臂桁架预设算例，支持公制 SI (m, N, Pa, m²) 与英制 US (in, lbf, psi, in²) 自由输入与双向无损换算，提供交互式变形对比图、轴向应力分布图、物理守恒自检以及 ANSYS APDL 脚本导出。</param.description>
+    <param.screenshot />
+    <param.version>1.0</param.version>
+    <param.products.name />
+    <param.products.id />
+    <param.products.version />
+    <param.platforms />
+    <param.output>${PROJECT_ROOT}\dist</param.output>
+    <param.guid>c4a7b2e1-8f30-4e9d-a615-2b9f04d7c8a2</param.guid>
+    <unset>
+      <param.email />
+      <param.company />
+      <param.icon />
+      <param.icons />
+      <param.screenshot />
+      <param.version />
+      <param.products.name />
+      <param.products.id />
+      <param.products.version />
+      <param.platforms />
+    </unset>
+    <fileset.main>
+      <file>${PROJECT_ROOT}\PlanarTrussApp.m</file>
+    </fileset.main>
+    <fileset.depfun>
+      <file>${PROJECT_ROOT}\export_ansys_apdl.m</file>
+      <file>${PROJECT_ROOT}\read_truss_input.m</file>
+      <file>${PROJECT_ROOT}\solve_planar_truss.m</file>
+      <file>${PROJECT_ROOT}\truss_units.m</file>
+    </fileset.depfun>
+    <fileset.resources>
+      <file>${PROJECT_ROOT}\inputs\case1_10bar.txt</file>
+      <file>${PROJECT_ROOT}\inputs\case2_11bar.txt</file>
+      <file>${PROJECT_ROOT}\inputs\case3_18bar.txt</file>
+    </fileset.resources>
+    <fileset.package />
+    <build-deliverables>
+      <file location="${PROJECT_ROOT}" name="dist" optional="false">D:\coding\FEA\PlanarTruss_FEA\dist</file>
+    </build-deliverables>
+    <workflow />
+    <matlab>
+      <root>C:\Program Files\MATLAB\R2025b</root>
+      <toolboxes>
+        <toolbox name="matlabcoder" />
+        <toolbox name="embeddedcoder" />
+        <toolbox name="gpucoder" />
+        <toolbox name="fixedpoint" />
+        <toolbox name="matlabhdlcoder" />
+        <toolbox name="neuralnetwork" />
+      </toolboxes>
+      <toolbox>
+        <matlabcoder>
+          <enabled>true</enabled>
+        </matlabcoder>
+      </toolbox>
+      <toolbox>
+        <embeddedcoder>
+          <enabled>true</enabled>
+        </embeddedcoder>
+      </toolbox>
+      <toolbox>
+        <gpucoder>
+          <enabled>true</enabled>
+        </gpucoder>
+      </toolbox>
+      <toolbox>
+        <fixedpoint>
+          <enabled>true</enabled>
+        </fixedpoint>
+      </toolbox>
+      <toolbox>
+        <matlabhdlcoder>
+          <enabled>true</enabled>
+        </matlabhdlcoder>
+      </toolbox>
+      <toolbox>
+        <neuralnetwork>
+          <enabled>true</enabled>
+        </neuralnetwork>
+      </toolbox>
+    </matlab>
+    <platform>
+      <unix>false</unix>
+      <mac>false</mac>
+      <windows>true</windows>
+      <win2k>false</win2k>
+      <winxp>false</winxp>
+      <vista>false</vista>
+      <linux>false</linux>
+      <solaris>false</solaris>
+      <osver>10.0</osver>
+      <os32>false</os32>
+      <os64>true</os64>
+      <arch>win64</arch>
+      <matlab>true</matlab>
+    </platform>
+  </configuration>
+</deployment-project>

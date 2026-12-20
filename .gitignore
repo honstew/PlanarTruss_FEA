@@ -1,0 +1,31 @@
+# MATLAB App package output
+dist/
+*.mlappinstall
+*.zip
+
+# ANSYS temporary files
+*.db
+*.dbb
+*.rst
+*.rth
+*.rmg
+*.esav
+*.osav
+*.emat
+*.full
+*.mode
+*.page
+*.lock
+*.stat
+*.err
+*.log
+*.mntr
+*.BCS
+*.dsp
+*.ldhi
+*.rdb
+*.r001
+
+# OS / Editor
+.DS_Store
+Thumbs.db
